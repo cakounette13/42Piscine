@@ -6,7 +6,7 @@
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:42:46 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/03 19:07:08 by dcarine          ###   ########.fr       */
+/*   Updated: 2026/12/03 23:49:48 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,15 +18,16 @@ int	ft_printf(const char *s, ...)
 	int		count;
 	int		len;
 
-	len = 0;
+	len = 1;
 	va_start(arg, s);
 	count = 0;
 	while (s[count] != '\0')
 	{
 		if (s[count] == '%')
 		{
-			len += ft_format_variadic(s, arg, count);
-			count += 2;
+			count++;
+			len += ft_format_variadic(s[count], arg);
+			count++;
 		}
 		else
 		{
@@ -42,18 +43,15 @@ int	ft_printf(const char *s, ...)
 int	main(void)
 {
 	char	a;
-	int		b;
-	char	c;
 	char	*d;
 
+	// int		b;
+	// char	c;
 	a = 'z';
-	b = 54;
-	c = 'A';
+	// b = 54;
+	// c = 'A';
 	d = "choco";
-	ft_printf("ma fonction: c %c, s %s", a, d);
-	// ft_printf("ma fonction suite : i %i, u %u, x %x, X %X", 54, -5, c, a);
-	printf("fonction originale: c %c, s %s", a, d);
-	// printf("fonction originale suite : i %i, u %u, x %x, X %X", 54, -5, c,
-	// a);
+	ft_printf("ma fonction: c %c, s %s\n", a, d);
+	printf("fonction originale: c %c, s %s\n", a, d);
 	return (0);
 }
