@@ -1,18 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf_utils.c                                  :+:      :+:    :+:   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 22:56:59 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/03 11:21:18 by dcarine          ###   ########.fr       */
+/*   Created: 2026/12/03 13:25:51 by dcarine           #+#    #+#             */
+/*   Updated: 2026/12/03 19:09:32 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "ft_printf.h"
 
-int	ft_putchar(int c)
+int	ft_putchar_fd(char c, int fd)
 {
-	write(1, &c, 1);
+	if (fd == -1)
+		return (0);
+	write(fd, &c, 1);
 	return (1);
 }

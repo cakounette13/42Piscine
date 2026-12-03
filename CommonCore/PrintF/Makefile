@@ -4,7 +4,7 @@ FLAGS = -Wall -Werror -Wextra
 
 NAME = libftprintf.a
 
-SRCS = ft_printf.c ft_printf_utils.c
+SRCS = ft_printf.c ft_format_variadic.c ft_putchar_fd.c ft_putstr_fd.c ft_strlen.c
 
 OBJS = $(SRCS:%.c=%.o)
 
