@@ -6,7 +6,7 @@
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:47 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/04 17:24:26 by dcarine          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:46:32 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ int	ft_format_variadic(va_list *args, char c)
 	else if (c == 'u')
 		return (ft_put_unsignnbr(va_arg(*args, int)));
 	else if (c == 'x')
-		return (ft_putnbr_hexa(va_arg(*args, long unsigned int), 0));
+		return (ft_putnbr_hexa(va_arg(*args, unsigned int), 0));
 	else if (c == 'X')
-		return (ft_putnbr_hexa(va_arg(*args, long unsigned int), 1));
+		return (ft_putnbr_hexa(va_arg(*args, unsigned int), 1));
 	else if (c == '%')
 		return (ft_putchar_fd('%', 1));
 	return (0);
