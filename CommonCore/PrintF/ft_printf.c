@@ -6,7 +6,7 @@
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:42:46 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/03 23:49:48 by dcarine          ###   ########.fr       */
+/*   Updated: 2026/12/04 12:31:28 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,33 @@
 
 int	ft_printf(const char *s, ...)
 {
-	va_list	arg;
+	va_list	args;
 	int		count;
-	int		len;
+	int		i;
 
-	len = 1;
-	va_start(arg, s);
+	i = 0;
 	count = 0;
-	while (s[count] != '\0')
+	if (!s)
+		return (-1);
+	va_start(args, s);
+	while (s[i] != '\0')
 	{
-		if (s[count] == '%')
+		if (s[i] == '%' && s[i + 1])
 		{
-			count++;
-			len += ft_format_variadic(s[count], arg);
-			count++;
+			count += ft_format_variadic(&args, s[i + 1]);
+			i += 2;
 		}
 		else
 		{
-			len += ft_putchar_fd(s[count], 1);
+			ft_putchar_fd(s[i], 1);
+			i++;
 			count++;
-			len++;
 		}
 	}
-	va_end(arg);
-	return (len);
+	va_end(args);
+	return (count);
 }
-
+/*
 int	main(void)
 {
 	char	a;
@@ -54,4 +55,4 @@ int	main(void)
 	ft_printf("ma fonction: c %c, s %s\n", a, d);
 	printf("fonction originale: c %c, s %s\n", a, d);
 	return (0);
-}
+}*/

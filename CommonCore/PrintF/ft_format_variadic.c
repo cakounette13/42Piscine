@@ -6,36 +6,29 @@
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:05:47 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/03 23:46:21 by dcarine          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:24:26 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_format_variadic(char c, va_list arg)
+int	ft_format_variadic(va_list *args, char c)
 {
-	int	len;
-
-	len = 0;
 	if (c == 'c')
-		len = ft_putchar_fd(va_arg(arg, int), 1);
-	if (c == 's')
-		len = ft_putstr_fd(va_arg(arg, char *), 1);
-	/*
-	if (c[count] == 'p')
-		len += ;
-	if (c[count] == 'd')
-		len += ;
-	if (c[count] == 'i')
-		len += ;
-	if (c[count] == 'u')
-		len += ;
-	if (c[count] == 'x')
-		len += ;
-	if (c[count] == 'X')
-		len += ;
-	if (c[count] == '%')
-		len += ft_putchar_fd(c, 1);
-	*/
-	return (len);
+		return (ft_putchar_fd(va_arg(*args, int), 1));
+	else if (c == 's')
+		return (ft_putstr_fd(va_arg(*args, char *), 1));
+	else if (c == 'p')
+		return (ft_putptr_hexa(va_arg(*args, void *)));
+	else if (c == 'd' || c == 'i')
+		return (ft_putnbr_fd(va_arg(*args, int), 1));
+	else if (c == 'u')
+		return (ft_put_unsignnbr(va_arg(*args, int)));
+	else if (c == 'x')
+		return (ft_putnbr_hexa(va_arg(*args, long unsigned int), 0));
+	else if (c == 'X')
+		return (ft_putnbr_hexa(va_arg(*args, long unsigned int), 1));
+	else if (c == '%')
+		return (ft_putchar_fd('%', 1));
+	return (0);
 }

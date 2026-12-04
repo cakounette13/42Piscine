@@ -6,7 +6,7 @@
 /*   By: dcarine <delrieux.carine@learner.42.tech>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:33:14 by dcarine           #+#    #+#             */
-/*   Updated: 2026/12/03 19:09:41 by dcarine          ###   ########.fr       */
+/*   Updated: 2026/12/04 12:53:04 by dcarine          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "ft_printf.h"
@@ -24,10 +24,3 @@ int	ft_strlen(char *str)
 		i++;
 	return (i);
 }
-/*
-int	main(void)
-{
-	char	str[] = "ngsdfgae246(*& ^%";
-	printf("%d", ft_strlen(str));
-	return (0);
-}*/
